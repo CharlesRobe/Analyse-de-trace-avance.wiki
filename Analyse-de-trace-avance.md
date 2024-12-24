@@ -8,7 +8,9 @@ Une voit ce problème réglé on s'apercoit aussi qu'on n'arrive pas à atteintr
 
 ![Capture d'écran 2024-12-22 192335](https://github.com/user-attachments/assets/01e10b5b-d2f8-4813-9450-77b7490cee7d)
 
-Une voit qu'on y a accès on n'a recoit un "accès refusé"
+Une voit qu'on y a accès on recoit un "Connection refused"
+![Capture d'écran 2024-12-23 004425](https://github.com/user-attachments/assets/16fc70d4-8f72-44d4-91d6-f3fe211235ea)
+
 
 Et le dernier problème est que le raccourci http://www ne fonctionne pas.
 
@@ -62,6 +64,27 @@ On peut voir que www.google.com et mail.woodytoys.lab fonctionne par contre pour
 
 - **Analyse de l'output:** On peut voir que le dig renvoie un 1 dans additional ce qui n'est pas censé arrivé car il doit juste renvoyer la réponse prévu (l'addresse ip). Et on peut voir que l'addresse ip enregistré pour www.woodytoys.lab est 192.168.0.7. CElle ci est incorrecte car la machine www se trouve en 192.168.0.4. Ce qui nous indique que l'erreur se trouve dans la config dans le soa.
 
+### Apache2ctl
+- **Machine/Lien concerné :** Machine www
+- **Paramètres utilisés :** -S
+- **Capture d'écran de l'output :**  
+![Capture d'écran 2024-12-23 004242](https://github.com/user-attachments/assets/b1a11130-089b-403e-b697-64fbce8b79e2)
+
+- **Analyse de l'output:** On peut voir que l'addresse du virtual virtual host ecoute est 127.0.0.1:80. Il n'écoute donc que ce qui vient de sa propre machine.
+
+### Netstat 
+
+
+- **Machine/Lien concerné :** Machine www
+- **Paramètres utilisés :** -nltp
+- **Capture d'écran de l'output :**  
+
+![Capture d'écran 2024-12-23 004844](https://github.com/user-attachments/assets/1fd5b2a4-d3b8-4300-b26c-614bdf8492bf)
+
+- **Analyse de l'output:**
+
+
+
 **Liste des outils potentiels :**  
 - Wireshark  
 - ping  
@@ -91,6 +114,14 @@ On peut voir que www.google.com et mail.woodytoys.lab fonctionne par contre pour
 ![Capture d'écran 2024-12-23 002627](https://github.com/user-attachments/assets/13968657-d6f0-4bb3-8a6b-ee2336a0455a)
 
 - **Lien entre les symptômes et l'erreur :**  Quand on interogze le soa pour recoir l'ip de la mahcine celui ci renvoie 192.168.0.7 sauf qu'aucune machine ne s'y trouve donc quand le pc va interoger 192.168.0.7 il n'y trouvera rien.
+
+### Problème 4
+- **Localisation de l'erreur :**  Dans le fichier www-woodytoys-lab.conf du soa
+![Capture d'écran 2024-12-23 005021](https://github.com/user-attachments/assets/e05be843-05dd-49fb-8105-2717b53240ab) et dans le port.conf du soa 
+![Capture d'écran 2024-12-23 010143](https://github.com/user-attachments/assets/24e17666-5367-4c4c-a99d-766f8422618f)
+
+- **Lien entre les symptômes et l'erreur :**  dans www-woodytoys-lab <virualhost 127.0.0.1:80> ne permet l'ecoute que sur le port 80 de la machine. Donc les autres machines qui ont d'autre ip ne pourront pas y accéder. et dans port.conf Listen 127.0.0.1:80 ecoute que la machine elle même
+
 ---
 
 ## 💡 **Proposition de solution**  
@@ -105,12 +136,25 @@ On peut voir que www.google.com et mail.woodytoys.lab fonctionne par contre pour
     - Commandes utilisées :  
     - Preuve avec output :  
 ### Probleme 3
-- **Actions correctives proposées :**  
+
+- **Actions correctives proposées :**  Il faut modifier le 192.168.0.7 en 192.168.0.4
+
+![Capture d'écran 2024-12-23 002652](https://github.com/user-attachments/assets/116cb361-66c0-4254-a04c-d39cf902b2c6)
+
 - **Validation de la résolution :**  
-    - Commandes utilisées :  
+    - Commandes utilisées :  ping www.woodytoys.lab
     - Preuve avec output :  
+![Capture d'écran 2024-12-23 003510](https://github.com/user-attachments/assets/bc63d220-6cf8-41f2-b824-e79aa5eb687c)
+
+
 ### Probleme 4
-- **Actions correctives proposées :**  
+- **Actions correctives proposées :**  modifier le 127.0.0.1:80 en *:80
+![Capture d'écran 2024-12-23 005055](https://github.com/user-attachments/assets/0c5c4ed1-e88c-485d-87aa-ff90eb3f6c42)
+Et aussi dans le port.conf modifier Listen 
+
+![Capture d'écran 2024-12-23 010143](https://github.com/user-attachments/assets/e0a0c34e-0d32-4e19-8477-33f9f6a2dded)
+
+
 - **Validation de la résolution :**  
     - Commandes utilisées :  
     - Preuve avec output :  
