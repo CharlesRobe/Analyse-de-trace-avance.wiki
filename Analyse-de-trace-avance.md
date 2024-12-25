@@ -212,7 +212,7 @@ Enfin, le raccourci http://www/ ne fonctionne pas.
   - **Commandes utilisées :** `links www.woodytoys.lab`  
   - **Preuve avec output :**  
 
-    ![Capture d'écran 2024-12-23 014543](https://github.com/user-attachments/assets/cbfa9356-a89d-4e9b-8fb3-a436f9e2df66)
+    ![image](https://github.com/user-attachments/assets/098f404e-0198-4632-a7db-18ce4a0e7791)
 
 ### **Problème 5**  
 - **Actions correctives proposées :**  
